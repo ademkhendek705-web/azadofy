@@ -1,0 +1,6 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+body{@apply bg-neutral-950 text-neutral-100 antialiased}
+.card{@apply rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition hover:border-emerald-400/30}
+.btn{@apply inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-2.5 font-bold text-neutral-950 transition hover:bg-emerald-400 active:scale-95}
+.btn2{@apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 px-5 py-2.5 font-semibold transition hover:bg-white/10 active:scale-95}
+.inp{@apply w-full rounded-xl border border-white/10 bg-neutral-900 px-3 py-2.5 outline-none transition focus:border-emerald-400}

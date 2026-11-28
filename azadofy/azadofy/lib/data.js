@@ -1,0 +1,11 @@
+export const WILAYAS = "أدرار,الشلف,الأغواط,أم البواقي,باتنة,بجاية,بسكرة,بشار,البليدة,البويرة,تمنراست,تبسة,تلمسان,تيارت,تيزي وزو,الجزائر,الجلفة,جيجل,سطيف,سعيدة,سكيكدة,سيدي بلعباس,عنابة,قالمة,قسنطينة,المدية,مستغانم,المسيلة,معسكر,ورقلة,وهران,البيض,إليزي,برج بوعريريج,بومرداس,الطارف,تندوف,تيسمسيلت,الوادي,خنشلة,سوق أهراس,تيبازة,ميلة,عين الدفلى,النعامة,عين تموشنت,غرداية,غليزان,تيميمون,برج باجي مختار,أولاد جلال,بني عباس,عين صالح,عين قزام,تقرت,جانت,المغير,المنيعة".split(",");
+const south = [1,8,11,30,33,37,39,47,49,50,51,52,53,54,55,56,57,58], near = [9,16,35,42];
+export const shipFee = (w) => { const i = WILAYAS.indexOf(w) + 1; return south.includes(i) ? 1000 : near.includes(i) ? 450 : 600; };
+export const STATUS = { new: "جديد", confirming: "قيد التأكيد", shipped: "تم الشحن", delivered: "مستلم", cancelled: "ملغى" };
+export const COLORS = { new: "bg-sky-500/15 text-sky-300", confirming: "bg-amber-500/15 text-amber-300", shipped: "bg-violet-500/15 text-violet-300", delivered: "bg-emerald-500/15 text-emerald-300", cancelled: "bg-rose-500/15 text-rose-300" };
+export const PRODUCT = { name: "ساعة ذكية Ultra Pro", price: 6900 };
+const n = ["محمد بن علي","أمينة بوزيد","يوسف مرابط","ليلى حمداني","كريم بلقاسم","سارة خليفي","عبد الرحمن زروقي","نور الهدى سعدي","ياسين قاسمي","فاطمة بن عمر","أيوب شريف","ريم عباسي","بلال حداد","هاجر مختاري"];
+const p = [["الجزائر","ساعة ذكية Ultra Pro",6900],["وهران","سماعات لاسلكية Air X",4500],["قسنطينة","حقيبة جلدية",5200],["سطيف","ساعة ذكية Ultra Pro",6900],["باتنة","عطر فاخر 100ml",3800],["ورقلة","سماعات لاسلكية Air X",4500],["تيزي وزو","ساعة ذكية Ultra Pro",6900],["عنابة","حذاء رياضي",7200],["البليدة","حقيبة جلدية",5200],["غرداية","عطر فاخر 100ml",3800],["بجاية","ساعة ذكية Ultra Pro",6900],["تلمسان","سماعات لاسلكية Air X",4500],["مستغانم","حذاء رياضي",7200],["بسكرة","ساعة ذكية Ultra Pro",6900]];
+const st = ["delivered","delivered","delivered","shipped","delivered","cancelled","delivered","shipped","confirming","delivered","new","new","confirming","new"];
+export const SEED = n.map((name, i) => ({ id: 1001 + i, name, phone: "05" + [5,6,7][i % 3] + (1234567 + i * 91357).toString().slice(0, 7), wilaya: p[i][0], product: p[i][1], price: p[i][2], status: st[i], day: Math.min(6, Math.floor(i / 2)) }));
+export const DA = (v) => Math.round(v).toLocaleString("fr-DZ") + " دج";
